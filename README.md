@@ -1,38 +1,26 @@
-<!--
-MODE D'EMPLOI DU MODÈLE : supprimez ce bloc quand votre README est rempli.
+# Test de Bechdel : budget, recettes et évolution depuis 1970
 
-1. Sur la page GitHub du modèle, cliquez sur « Use this template » puis « Create a new repository ».
-   Nom : stats-exploratoires-nom1-nom2 (vos deux noms de famille ; un seul si vous êtes seul).
-   Visibilité : Public. Une seule personne de l'équipe crée le dépôt.
-2. En équipe : Settings > Collaborators > Add people, et invitez votre binôme. Chacun fait des commits.
-3. Envoyez le lien du dépôt par le formulaire du cours, avec vos noms, votre jeu et vos questions.
-4. Récupérez le dépôt sur votre ordinateur (git clone, GitHub Desktop, ou « Code > Download ZIP »),
-   installez les bibliothèques (pip install -r requirements.txt) et ouvrez notebooks/analyse.ipynb.
-   Sur Google Colab : ouvrez le notebook depuis GitHub, puis exécutez dans une première cellule
-   !git clone <lien de votre dépôt> et %cd <nom du dépôt>/notebooks ; supprimez cette cellule à la fin.
-5. Un commit à la fin de chaque partie. Remplissez ce README à la fin du jour 2.
-   Les figures à montrer ici s'enregistrent dans figures/ avec sauver_figure(fig, "nom") dans le notebook.
--->
+**Équipe :** Joseph-Bernardin Afanou (projet réalisé seul) · Statistiques exploratoires · 17 décembre 2026
 
-# Titre de votre projet
-
-**Équipe :** Prénom Nom, Prénom Nom · Statistiques exploratoires · *date*
-
-**Jeu de données :** *nom du jeu* ([fiche](catalogue/nom_du_jeu/FICHE.md))
+**Jeu de données :** `bechdel` ([fiche](catalogue/bechdel/FICHE.md))
 
 ## Question
 
-*En deux ou trois phrases : ce que vous avez voulu savoir, et vos questions de départ.*
+Un film réussit le test de Bechdel s'il contient au moins deux personnages féminins nommés, qui se parlent, d'autre chose que d'un homme. J'ai voulu savoir si ces films se distinguent par leur budget et si leur part évolue avec le temps.
+
+1. Les films qui réussissent le test de Bechdel ont-ils un budget différent des autres ?
+2. La part de films qui réussissent le test change-t-elle selon la décennie de sortie ?
+3. Un budget plus élevé va-t-il avec des recettes mondiales plus élevées ?
 
 ## Jeu de données
 
-*Une ou deux phrases : source, licence, ce que représente une ligne, combien de lignes vous avez gardées après la préparation.*
+Les données viennent de FiveThirtyEight, à partir de BechdelTest.com et de The-Numbers.com (licence CC BY 4.0). Une ligne représente un film sorti entre 1970 et 2013. Après la préparation, il reste 1 783 films sur 1 794 : les 11 films sans recettes mondiales ont été retirés. Les montants sont en dollars de 2013.
 
 ## Reproduire l'analyse
 
 ```bash
-git clone https://github.com/<pseudo>/stats-exploratoires-nom1-nom2.git
-cd stats-exploratoires-nom1-nom2
+git clone https://github.com/josephbafanou/stats-exploratoires-afanou.git
+cd stats-exploratoires-afanou
 pip install -r requirements.txt
 jupyter lab notebooks/analyse.ipynb
 ```
@@ -41,30 +29,30 @@ Puis, dans Jupyter : *Noyau → Redémarrer et tout exécuter*.
 
 ## Résultats clés
 
-*3 résultats, chacun avec son chiffre. Une figure, suivie d'une phrase de lecture.*
+1. **Les films qui réussissent le test ont un budget plus bas, avec un effet plutôt faible.** Leur budget moyen est de 46,5 millions de dollars, contre 63,2 millions pour les autres, soit 16,7 millions de moins (test de Student, p < 0,001 ; d de Cohen = −0,31).
+2. **La part de films qui réussissent a augmenté, puis s'est stabilisée.** Elle passe de 26,4 % dans les années 1970 à 48,6 % dans les années 2000, puis 44,8 % dans les années 2010. Le lien avec la décennie est significatif mais faible (khi-deux, p < 0,001 ; V de Cramér = 0,12).
+3. **Budget et recettes mondiales augmentent ensemble, sans garantie de succès.** La corrélation de Spearman est de 0,70.
 
-1. 
-2. 
-3. 
+![Budget selon le résultat du test de Bechdel](figures/budget_selon_test.png)
 
-![Titre de la figure](figures/nom_de_la_figure.png)
-
-*Lecture de la figure.*
+*Lecture : le budget médian des films qui réussissent le test est de 31,7 millions de dollars, contre 44,9 millions pour les autres. Les deux boîtes se recouvrent beaucoup : l'écart est une tendance, pas une règle.*
 
 ## Limites
 
-- 
-- 
+- **Biais de sélection :** les films sont notés par des volontaires, pas tirés au hasard. Les films récents et connus sont sans doute surreprésentés.
+- **Pas de causalité :** ces résultats sont des associations. Réussir le test ne fait pas baisser le budget.
+- **Variables absentes :** le genre ou le pays du film, qui pourraient expliquer une partie de l'écart, ne sont pas dans le fichier.
+- **Mesure imparfaite :** le résultat dépend du jugement des volontaires, et 141 films « douteux » sont comptés comme des échecs.
 
 ## Répartition du travail
 
-*En équipe : qui a fait quoi (parties du notebook, README, relecture). Chacun doit pouvoir expliquer tout le notebook.*
+Projet réalisé seul, avec l'aide d'un assistant IA décrite ci-dessous.
 
 ## Usage de l'IA
 
-*Outils utilisés (ChatGPT, Claude, Copilot…), ce que vous leur avez demandé, pour quelle partie, et ce que vous avez gardé ou modifié. Si vous n'en avez pas utilisé, écrivez-le.*
+Claude (Anthropic), pour comprendre les notions, me guider dans les tests, écrire une partie du code et m'aider à rédiger les interprétations et le README.
 
 ## Sources
 
-- Données : *la citation donnée en bas de la fiche du jeu*
-- Code repris d'un site ou d'un tutoriel : *lien, et partie du notebook concernée*
+- Données : FiveThirtyEight. *The Dollar-And-Cents Case Against Hollywood's Exclusion of Women*, données `bechdel/movies.csv`. https://github.com/fivethirtyeight/data. Licence CC BY 4.0.
+- Code : modèle du cours, [stats-exploratoires-modele](https://github.com/thiagolefebure/stats-exploratoires-modele), adapté et complété avec Claude (parties 1 à 5 du notebook).
